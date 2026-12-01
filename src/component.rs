@@ -150,7 +150,8 @@ pub struct Component {
     pub suggestions: Vec<AppId>,
 
     #[serde(default, skip_serializing_if = "HashMap::is_empty")]
-    /// Custom metadata.
+    /// Custom metadata, from the `<custom>` tag or the legacy `<metadata>`
+    /// tag. See [\<custom\>](https://www.freedesktop.org/software/appstream/docs/chap-Metadata.html#tag-custom).
     pub metadata: HashMap<String, Option<String>>,
 }
 
@@ -474,6 +475,19 @@ mod tests {
             .build();
 
         assert_eq!(c1, c2);
+        Ok(())
+    }
+
+    #[test]
+    fn custom_values() -> Result<(), Box<dyn Error>> {
+        let c = Component::from_path("./tests/custom.xml".into())?;
+
+        assert_eq!(
+            c.metadata.get("Example::color"),
+            Some(&Some("#FF0000".to_string()))
+        );
+        assert_eq!(c.metadata.get("Example::flag"), Some(&None));
+        assert_eq!(c.metadata.len(), 2);
         Ok(())
     }
 

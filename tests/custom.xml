@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component>
+    <id>com.example.custom</id>
+    <name>Custom values</name>
+    <summary>A component with custom key-value data</summary>
+    <metadata_license>CC0-1.0</metadata_license>
+    <custom>
+        <value key="Example::color">#FF0000</value>
+        <value key="Example::flag"/>
+    </custom>
+</component>
