@@ -351,7 +351,9 @@ impl TryFrom<&Element> for Component {
                             }
                         }
                     }
-                    "metadata" => {
+                    // `<custom>` is the current tag name in the specification,
+                    // `<metadata>` is the legacy one. Both end up in the same map.
+                    "metadata" | "custom" => {
                         for child in &e.children {
                             if let XMLNode::Element(element) = child {
                                 let key = element
